@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 import json, os, subprocess, sys, threading
 
-CHILD = ["/Users/ben/.local/bin/doubao", "--acp"]
+import shutil
+DOUBAO = os.path.expanduser("~/.local/bin/doubao")
+if not os.path.isfile(DOUBAO):
+    DOUBAO = shutil.which("doubao") or "doubao"
+CHILD = [DOUBAO, "--acp"]
 
 def pump_in(proc):
     try:
